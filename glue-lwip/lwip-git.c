@@ -73,8 +73,6 @@ void dhcps_start(struct ip_info *info);
 struct netif netif_git[2];
 const char netif_name[2][8] = { "station", "soft-ap" };
 
-int __attribute__((weak)) doprint_allow = 0; // for doprint()
-
 err_t glue2git_err (err_glue_t err)
 {
 	switch (err)
