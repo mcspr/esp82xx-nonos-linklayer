@@ -3078,7 +3078,7 @@
  * Payload points to ethernet header!
  */
 #ifdef __DOXYGEN__
-#define LWIP_HOOK_UNKNOWN_ETH_PROTOCOL(pbuf, netif) lwip_unhandled_packet((pbuf), (netif))
+#define LWIP_HOOK_UNKNOWN_ETH_PROTOCOL(pbuf, netif)
 #endif
 
 /**
@@ -3596,10 +3596,7 @@ extern "C" {
 // allow to handle special packets (user redefinable)
 struct pbuf;
 struct netif;
-#ifndef LWIP_ERR_T
-#error LWIP_ERR_T definition should come from lwip1.4 from espressif
-#endif
-//#define LWIP_ERR_T s8_t
+
 LWIP_ERR_T lwip_unhandled_packet (struct pbuf* pbuf, struct netif* netif);
 
 // called when STA OR AP is set up or down

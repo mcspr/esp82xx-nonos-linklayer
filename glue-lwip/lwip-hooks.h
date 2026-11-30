@@ -7,6 +7,15 @@
 #include "lwip/priv/tcp_priv.h"
 #include "lwip/prot/dhcp.h"
 
+#ifndef LWIP_ERR_T
+#error LWIP_ERR_T definition should come from lwip1.4 from espressif
+#endif
+
+/* user-redefinable packet handling. */
+extern LWIP_ERR_T lwip_unhandled_packet(struct pbuf* pbuf, struct netif* netif);
+#define LWIP_HOOK_UNKNOWN_ETH_PROTOCOL(pbuf, netif) \
+	lwip_unhandled_packet((pbuf), (netif))
+
 extern void lwip_hook_dhcp_amend_options(struct netif *netif, struct dhcp *dhcp, int state, struct dhcp_msg *msg,
 										 int msg_type, u16_t *option_len_ptr);
 #define LWIP_HOOK_DHCP_APPEND_OPTIONS(netif, dhcp, state, msg, msg_type, option_len_ptr) { \
