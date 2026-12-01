@@ -34,9 +34,11 @@ author: d. gauchard
 
 #include <stdint.h>
 
-#include "lwip-err-t.h"
+#include "lwip-typedefs.h" // lwIP 1.4 typedef compatiblity
+#include "lwip-git-hash.h" // LWIP_HASH_STR
 
-#ifdef LWIP_BUILD
+
+#if defined LWIP_BUILD
 
 // define LWIP_BUILD only when building LWIP
 // otherwise include files below would conflict
@@ -45,24 +47,25 @@ author: d. gauchard
 extern "C"
 {
 #endif
+
 #include "ets_sys.h"
 #include "osapi.h"
 #include "esp-missing.h"
 
-void sntp_set_system_time (uint32_t t);
-
 #ifdef __cplusplus
 }
 #endif
-#endif // defined(LWIP_BUILD)
+
+#endif /* defined LWIP_BUILD */
 
 #include <stdlib.h>
+#include <stdint.h>
 
 #include "mem.h" // sdk, os_... memory funcs that map to stdlib
 
 #include "glue.h" // ip4 addr definitions
 #include "gluehal.h" // lwip_xt_... definitions
-typedef uint32_t sys_prot_t;
+typedef unsigned int sys_prot_t;
 
 #define SYS_ARCH_DECL_PROTECT(lev) sys_prot_t lev
 #define SYS_ARCH_PROTECT(lev) lev = lwip_xt_rsil(15)
@@ -93,10 +96,6 @@ typedef uint32_t sys_prot_t;
 extern "C"
 {
 #endif
-
-// packet capture callback from esp side
-#define HAS_PHY_CAPTURE 1
-extern void (*phy_capture) (int netif_idx, const char* data, size_t len, int out, int success);
 
 // Arduino Core exposes time func with a generic type
 unsigned long millis(void);

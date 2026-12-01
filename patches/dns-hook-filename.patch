@@ -1,0 +1,23 @@
+Author: Maxim Prokhorov <prokhorov.max@outlook.com>
+Date: 2026-12-01 08:39:44 +0300
+Subject: LWIP_HOOK_FILENAME for core dns
+
+---
+ src/core/dns.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/core/dns.c b/src/core/dns.c
+index 9d2f61ed8..ab349e49d 100644
+--- a/src/core/dns.c
++++ b/src/core/dns.c
+@@ -95,6 +95,10 @@
+ #include "lwip/dns.h"
+ #include "lwip/prot/dns.h"
+ 
++#ifdef LWIP_HOOK_FILENAME
++#include LWIP_HOOK_FILENAME
++#endif
++
+ #include <string.h>
+ 
+ /** Random generator function to create random TXIDs and source ports for queries */

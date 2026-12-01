@@ -53,8 +53,8 @@
  * Include user defined options first. Anything not defined in these files
  * will be set to standard values. Override anything you don't like!
  */
-//#include "lwip/debug.h"      // done at end of this file
-#include "gluedebug.h"
+//#include "lwipopts.h"        // this file
+//#include "lwip/debug.h"      // recursive include of opt.h, done at end of this file
 
 /**
  * @defgroup lwip_opts Options (lwipopts.h)
@@ -1299,7 +1299,7 @@
  * an upper limit on the MSS advertised by the remote host.
  */
 #if !defined TCP_MSS || defined __DOXYGEN__
-#error TCP_MSS must be defined
+#define TCP_MSS                         536
 #endif
 
 /**
@@ -2390,7 +2390,7 @@
  * LWIP_IPV6==1: Enable IPv6
  */
 #if !defined LWIP_IPV6 || defined __DOXYGEN__
-#error LWIP_IPV6 must be defined
+#define LWIP_IPV6                       0
 #endif
 
 /**
@@ -2466,7 +2466,7 @@
  * network startup.
  */
 #if !defined LWIP_IPV6_SEND_ROUTER_SOLICIT || defined __DOXYGEN__
-#define LWIP_IPV6_SEND_ROUTER_SOLICIT   LWIP_IPV6
+#define LWIP_IPV6_SEND_ROUTER_SOLICIT   1
 #endif
 
 /**
@@ -3552,16 +3552,6 @@
    --------------------------------------------------
 */
 
-#include "lwip/debug.h"
-#include "arch/cc.h"
-#include "lwip-git-hash.h"
-
-#include <sys/time.h> // settimeofday() + struct timeval
-
-#ifndef LWIP_FEATURES
-#error LWIP_FEATURES must be defined
-#endif
-
 #define PPPOS_SUPPORT       IP_NAPT         // because we don't have proxyarp yet
 #define PPP_SUPPORT         PPPOS_SUPPORT
 #define PPP_SERVER          1
@@ -3578,6 +3568,8 @@
    --------------------------------------------------
 */
 
+// see lwip/apps/sntp_opts.h
+
 // if SNTP_SERVER_ADDRESS is defined, it always overrides user's config
 // so we do not define it. sntp server can come from dhcp server, or by
 // user.
@@ -3586,92 +3578,42 @@
 
 #define SNTP_SERVER_DNS 1                   // enable SNTP support DNS names through sntp_setservername / sntp_getservername
 
-#define SNTP_SET_SYSTEM_TIME_US(t,us)	do { struct timeval tv = { t, us }; settimeofday(&tv, (struct timezone*)0xFeedC0de); } while (0)
+// ref. glue-lwip/lwip-sntp.c for implementation
+#define SNTP_SET_SYSTEM_TIME_US(SEC, FRAC) \
+	do { \
+		extern void sntp_set_system_time_us (s32_t sec, u32_t frac); \
+		sntp_set_system_time_us((SEC), (FRAC)); \
+	} while (0)
 
+// update delay is a function call, remove macro block comparing it w/ hard-coded limit
 #define SNTP_SUPPRESS_DELAY_CHECK 1
-#define SNTP_UPDATE_DELAY_DEFAULT 3600000   // update delay defined by a default weak function
-#define SNTP_UPDATE_DELAY_NAME sntp_update_delay_MS_rfc_not_less_than_15000
-#define SNTP_UPDATE_DELAY SNTP_UPDATE_DELAY_NAME ()
+
+// notice that its not suffixed as FUNC
+#define SNTP_UPDATE_DELAY_NAME sntp_update_delay_MS_rfc_not_less_than_15000  // nb. outdated, actual delay minimum is 60s
+#define SNTP_UPDATE_DELAY (u32_t)(SNTP_UPDATE_DELAY_NAME ())
 
 #if LWIP_FEATURES
 // esp8266/arduino/lwip-1.4 had 3 possible SNTP servers (constant was harcoded)
 #define SNTP_MAX_SERVERS                3
 #endif
 
-// no delay by default before sntp request
-// https://github.com/esp8266/Arduino/pull/5564
-// from sntp_opts.h:
 /** According to the RFC, this shall be a random delay
  * between 1 and 5 minutes (in milliseconds) to prevent load peaks.
  * This can be defined to a random generation function,
  * which must return the delay in milliseconds as u32_t.
  */
-#define SNTP_STARTUP_DELAY 1                // enable startup delay
-#define SNTP_STARTUP_DELAY_FUNC_DEFAULT 0   // to 0 by default via a default weak function
-#define SNTP_STARTUP_DELAY_FUNC_NAME sntp_startup_delay_MS_rfc_not_less_than_60000
-#define SNTP_STARTUP_DELAY_FUNC SNTP_STARTUP_DELAY_FUNC_NAME ()
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+// enable support for startup delay func
+#define SNTP_STARTUP_DELAY 1
 
-uint32_t SNTP_STARTUP_DELAY_FUNC_NAME (void);
-uint32_t SNTP_UPDATE_DELAY_NAME (void);
-
-#ifdef __cplusplus
-} // extern "C"
-#endif
+#define SNTP_STARTUP_DELAY_NAME sntp_startup_delay_MS_rfc_not_less_than_60000
+#define SNTP_STARTUP_DELAY_FUNC (u32_t)(SNTP_STARTUP_DELAY_NAME ())
 
 /*
    --------------------------------------------------
-   ------------------ Local fixes -------------------
+   ----------------- TIME_WAIT tweak ----------------
    --------------------------------------------------
 */
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-// allow to handle special packets (user redefinable)
-struct pbuf;
-struct netif;
-
-LWIP_ERR_T lwip_unhandled_packet (struct pbuf* pbuf, struct netif* netif);
-
-// called when STA OR AP is set up or down
-void netif_status_changed (struct netif*);
-
-/*
-   --------------------------------------------------
-   ------------ Public hook functions ---------------
-   --------------------------------------------------
-*/
-
-struct ip_addr;
-struct ip4_addr;
-
-#if LWIP_IPV4 && LWIP_IPV6
-typedef struct ip_addr ip_addr_t;
-#else
-typedef struct ip4_addr ip_addr_t;
-#endif
-
-extern LWIP_ERR_T lwip_dns_lookup_local(const char *name, ip_addr_t *addr, u8_t dns_addrtype);
-#define DNS_LOOKUP_LOCAL_EXTERN lwip_dns_lookup_local
-
-struct dhcp;
-struct dhcp_msg;
-
-/** search for LWIP_HOOK_DHCP_PARSE_OPTION above for an arguments explanation */
-extern void lwip_hook_dhcp_parse_option(struct netif *netif, struct dhcp *dhcp, int state, struct dhcp_msg *msg,
-										int msg_type, int option, int option_len, struct pbuf *pbuf,
-										int option_value_offset);
-
-#define LWIP_HOOK_DHCP_PARSE_OPTION lwip_hook_dhcp_parse_option
-
-#ifdef __cplusplus
-} // extern "C"
-#endif
 
 /**
  * MEMP_NUM_TCP_PCB_TIME_WAIT: the number of TCP pcbs in TIME_WAIT state.

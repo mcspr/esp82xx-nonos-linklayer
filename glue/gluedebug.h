@@ -1,4 +1,3 @@
-
 #ifndef __GLUE_DEBUG_H
 #define __GLUE_DEBUG_H
 

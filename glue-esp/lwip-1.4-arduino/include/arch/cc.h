@@ -79,7 +79,7 @@ typedef unsigned long   mem_ptr_t;
 #define LWIP_PLATFORM_ASSERT(x)
 #endif
 
-typedef uint32_t sys_prot_t;
+typedef unsigned int sys_prot_t;
 #define SYS_ARCH_DECL_PROTECT(lev) sys_prot_t lev
 #define SYS_ARCH_PROTECT(lev) lev = xt_rsil(15)
 #define SYS_ARCH_UNPROTECT(lev) xt_wsr_ps(lev)

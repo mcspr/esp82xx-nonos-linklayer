@@ -31,19 +31,17 @@ author: d. gauchard
 
 #include "glue.h"
 #include "uprint.h"
-#include "lwip-helper.h"
-#include "lwip/prot/dhcp.h"
 
-#include "lwipopts.h"
+#include "lwip/opt.h"
 #include "lwip/err.h"
 #include "lwip/init.h"
 #include "lwip/netif.h"
 #include "lwip/dhcp.h"
+#include "lwip/prot/dhcp.h"
 #include "lwip/dns.h"
 #include "lwip/etharp.h"
 #include "netif/ethernet.h"
 #include "lwip/apps/sntp.h"
-#include "arch/cc.h"
 
 #if LWIP_IPV6
 #include "lwip/ethip6.h"
@@ -51,6 +49,11 @@ author: d. gauchard
 #endif
 
 #include "lwip-git.h"
+#include "lwip-helper.h"
+
+/** NOTE: include one after the other, ensure declarations match */
+#include "lwip-extern.h"  /* public, shipped w/ the include/ folder */
+#include "lwip-hooks.h"   /* private, used for lwIP build */
 
 // this is dhcpserver taken from lwip-1.4-espressif
 // arduino will use its own sources based on the above
@@ -434,7 +437,7 @@ void esp2glue_lwip_init (void)
 #if ARDUINO
 	SNTP_SET_SYSTEM_TIME_US(0,0);
 #else
-	sntp_set_system_time(0);
+	SNTP_SET_SYSTEM_TIME(0);
 #endif
 }
 

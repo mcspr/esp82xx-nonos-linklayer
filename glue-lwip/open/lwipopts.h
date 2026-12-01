@@ -1,5 +1,4 @@
-
-#ifndef MYLWIPOPTS_H
+#if !defined MYLWIPOPTS_H
 #define MYLWIPOPTS_H
 
 /* opt.h version lwip-2.1.3 for esp8266 */
@@ -47,12 +46,15 @@
  * without this, doxygen does not see the actual #define
  */
 
+#if !defined MY_LWIP_HDR_OPT_H
+#define MY_LWIP_HDR_OPT_H
+
 /*
  * Include user defined options first. Anything not defined in these files
  * will be set to standard values. Override anything you don't like!
  */
-//#include "lwip/debug.h"      // done at end of this file
-#include "gluedebug.h"
+//#include "lwipopts.h"        // this file
+//#include "lwip/debug.h"      // recursive include of opt.h, done at end of this file
 
 /**
  * @defgroup lwip_opts Options (lwipopts.h)
@@ -736,7 +738,7 @@
  * interface, define this to 0.
  */
 #if !defined IP_FORWARD || defined __DOXYGEN__
-#define IP_FORWARD                      0
+#define IP_FORWARD                      LWIP_FEATURES
 #endif
 
 /**
@@ -768,7 +770,7 @@
 #endif /* !LWIP_IPV4 */
 
 #ifndef IP_NAPT
-#define IP_NAPT                         0
+#define IP_NAPT                         (LWIP_FEATURES && !LWIP_IPV6)
 #endif
 
 /**
@@ -991,7 +993,7 @@
 #if !LWIP_IPV4
 /* disable AUTOIP when IPv4 is disabled */
 #undef LWIP_AUTOIP
-#define LWIP_AUTOIP 0
+#define LWIP_AUTOIP                     0
 #endif /* !LWIP_IPV4 */
 
 /**
@@ -1297,7 +1299,7 @@
  * an upper limit on the MSS advertised by the remote host.
  */
 #if !defined TCP_MSS || defined __DOXYGEN__
-#error TCP_MSS must be defined
+#define TCP_MSS                         536
 #endif
 
 /**
@@ -1397,7 +1399,7 @@
  * TCP_LISTEN_BACKLOG: Enable the backlog option for tcp listen pcb.
  */
 #if !defined TCP_LISTEN_BACKLOG || defined __DOXYGEN__
-#define TCP_LISTEN_BACKLOG              0
+#define TCP_LISTEN_BACKLOG              LWIP_FEATURES // 0
 #endif
 
 /**
@@ -2279,6 +2281,12 @@
  * @{
  */
 /**
+ * LWIP_CHKSUM_ALGORITHM==3: Checksum algorithm fastest for ESP8266
+ */
+#if !defined LWIP_CHKSUM_ALGORITHM || defined __DOXYGEN__
+#define LWIP_CHKSUM_ALGORITHM           3 // 2
+#endif
+/**
  * LWIP_CHECKSUM_CTRL_PER_NETIF==1: Checksum generation/check can be enabled/disabled
  * per netif.
  * ATTENTION: if enabled, the CHECKSUM_GEN_* and CHECKSUM_CHECK_* defines must be enabled!
@@ -2382,7 +2390,7 @@
  * LWIP_IPV6==1: Enable IPv6
  */
 #if !defined LWIP_IPV6 || defined __DOXYGEN__
-#error LWIP_IPV6 must be defined
+#define LWIP_IPV6                       0
 #endif
 
 /**
@@ -2436,7 +2444,7 @@
  * LWIP_IPV6_FORWARD==1: Forward IPv6 packets across netifs
  */
 #if !defined LWIP_IPV6_FORWARD || defined __DOXYGEN__
-#define LWIP_IPV6_FORWARD               0 // 0
+#define LWIP_IPV6_FORWARD               0
 #endif
 
 /**
@@ -2508,7 +2516,7 @@
  * so override this only if you absolutely have to!
  */
 #if !defined LWIP_ICMP6_DATASIZE || defined __DOXYGEN__
-#define LWIP_ICMP6_DATASIZE             8
+#define LWIP_ICMP6_DATASIZE             0
 #endif
 
 /**
@@ -2711,7 +2719,7 @@
  * void dhcp6_set_ntp_servers(u8_t num_ntp_servers, ip_addr_t* ntp_server_addrs);
 */
 #if !defined LWIP_DHCP6_GET_NTP_SRV || defined __DOXYGEN__
-#define LWIP_DHCP6_GET_NTP_SRV          1 // with 1: dhcp6_set_ntp_servers() must be implemented
+#define LWIP_DHCP6_GET_NTP_SRV          1
 #endif
 
 /**
@@ -3544,8 +3552,14 @@
    --------------------------------------------------
 */
 
-#ifndef LWIP_FEATURES
-#error LWIP_FEATURES must be defined
+#define PPPOS_SUPPORT       IP_NAPT         // because we don't have proxyarp yet
+#define PPP_SUPPORT         PPPOS_SUPPORT
+#define PPP_SERVER          1
+#define PRINTPKT_SUPPORT    ULWIPDEBUG
+
+#if ULWIPDEBUG
+#define PPP_DEBUG           LWIP_DBG_ON
+#define PING_DEBUG          LWIP_DBG_ON
 #endif
 
 /*
@@ -3553,6 +3567,8 @@
    ------------------ SNTP options ------------------
    --------------------------------------------------
 */
+
+// see lwip/apps/sntp_opts.h
 
 // if SNTP_SERVER_ADDRESS is defined, it always overrides user's config
 // so we do not define it. sntp server can come from dhcp server, or by
@@ -3577,34 +3593,15 @@
  * This can be defined to a random generation function,
  * which must return the delay in milliseconds as u32_t.
  */
-#define SNTP_STARTUP_DELAY              0
+
+// disable support for startup delay func
+#define SNTP_STARTUP_DELAY 0
 
 /*
    --------------------------------------------------
-   ------------------- LOCAL FIXES ------------------
+   ----------------- TIME_WAIT tweak ----------------
    --------------------------------------------------
 */
-
-#include "lwip/debug.h"
-#include "arch/cc.h"
-#include "lwip-git-hash.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-// allow to handle special packets (user redefinable)
-struct pbuf;
-struct netif;
-
-LWIP_ERR_T lwip_unhandled_packet (struct pbuf* pbuf, struct netif* netif);
-
-// called when STA OR AP is set up or down
-void netif_status_changed (struct netif*);
-
-#ifdef __cplusplus
-} // extern "C"
-#endif
 
 /**
  * MEMP_NUM_TCP_PCB_TIME_WAIT: the number of TCP pcbs in TIME_WAIT state.
@@ -3615,4 +3612,15 @@ void netif_status_changed (struct netif*);
 #define MEMP_NUM_TCP_PCB_TIME_WAIT       5
 #endif
 
-#endif // MYLWIPOPTS_H
+/*
+   --------------------------------------------------
+   ----------------- Alloc functions ----------------
+   --------------------------------------------------
+*/
+
+#define mem_clib_free(p)     vPortFree(p, "", 0)
+#define mem_clib_malloc(s)   pvPortMalloc(s, "", 0)
+#define mem_clib_calloc(n,s) pvPortCalloc(n, s, "", 0)
+
+#endif
+#endif /* MYLWIPOPTS_H */

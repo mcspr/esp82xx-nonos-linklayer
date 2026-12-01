@@ -4,7 +4,7 @@ BUILD_TARGETS := $(addprefix $(BUILD_ROOT)/,$(TARGETS))
 
 static: $(BUILD_TARGETS)
 
-BUILD_HEADERS := $(BUILD_ROOT)/lwip-git-hash.h $(BUILD_ROOT)/lwip-err-t.h
+BUILD_HEADERS := $(BUILD_ROOT)/lwip-git-hash.h $(BUILD_ROOT)/lwip-typedefs.h
 
 $(BUILD_TARGETS): $(BUILD_ROOT)/user_config.h $(BUILD_HEADERS) | $(BUILD_ROOT)
 
@@ -29,10 +29,10 @@ V_PRE = $(V_PRE0)
 	@:
 
 # legacy typedefs from arch/cc.h
-$(BUILD_ROOT)/lwip-err-t.h: $(lwip14includedir)/arch/cc.h $(ROOT)/glue-lwip/lwip-err-t.h.in | $(BUILD_ROOT)
-	$(V_PRE$(V)) /usr/bin/env bash scripts/make-err-t.sh \
+$(BUILD_ROOT)/lwip-typedefs.h: $(lwip14includedir)/arch/cc.h $(ROOT)/glue-lwip/lwip-typedefs.h.in | $(BUILD_ROOT)
+	$(V_PRE$(V)) /usr/bin/env bash scripts/make-typedefs.sh \
 		"$(lwip14includedir)/arch/cc.h" \
-		"$(ROOT)/glue-lwip/lwip-err-t.h.in" \
+		"$(ROOT)/glue-lwip/lwip-typedefs.h.in" \
 		"$@"
 
 # version info strings
@@ -107,6 +107,8 @@ install: install-headers
 # always at the root
 GLUE_HEADERS += \
 	$(BUILD_HEADERS) \
+	$(ROOT)/glue-lwip/lwip-err-t.h \
+	$(ROOT)/glue-lwip/lwip-extern.h \
 	$(ROOT)/glue/glue.h \
 	$(ROOT)/glue/gluedebug.h \
 	$(ROOT)/glue/gluehal.h

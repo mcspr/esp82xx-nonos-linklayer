@@ -49,8 +49,8 @@ message(STATUS "typedefs: " ${GLUE_LWIP_TYPEDEF_STRINGS})
 message(STATUS "err_t: " ${GLUE_LWIP_ERR_T_DEFINITION})
 
 configure_file(
-    "${CMAKE_SOURCE_DIR}/glue-lwip/lwip-err-t.h.in"
-    "${CMAKE_BINARY_DIR}/common/lwip-err-t.h"
+    "${CMAKE_SOURCE_DIR}/glue-lwip/lwip-typedefs.h.in"
+    "${CMAKE_BINARY_DIR}/common/lwip-typedefs.h"
     NEWLINE_STYLE UNIX
     @ONLY
 )
@@ -68,9 +68,11 @@ file(GENERATE
 )
 
 install(FILES
-    ${CMAKE_BINARY_DIR}/common/lwip-err-t.h
     ${CMAKE_BINARY_DIR}/common/lwip-git-hash.h
+    ${CMAKE_BINARY_DIR}/common/lwip-typedefs.h
     ${CMAKE_BINARY_DIR}/README.md
+    ${CMAKE_SOURCE_DIR}/glue-lwip/lwip-err-t.h
+    ${CMAKE_SOURCE_DIR}/glue-lwip/lwip-extern.h
     ${CMAKE_SOURCE_DIR}/glue-lwip/arduino/lwipopts.h
     ${CMAKE_SOURCE_DIR}/glue-lwip/lwip/apps-esp/dhcpserver.h
     ${CMAKE_SOURCE_DIR}/glue/glue.h
