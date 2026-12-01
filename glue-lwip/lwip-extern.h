@@ -25,7 +25,7 @@ err_t lwip_unhandled_packet(struct pbuf* pbuf, struct netif* netif);
 
 /* packet capture callback from esp side */
 #define HAS_PHY_CAPTURE 1
-void (*phy_capture) (int netif_idx, const char* data, size_t len, int out, int success);
+extern void (*phy_capture) (int netif_idx, const char* data, size_t len, int out, int success);
 
 /** status callback for netif, whenever it is set UP or DOWN */
 void netif_status_changed (struct netif*);
