@@ -34,12 +34,6 @@
 #define STRING_IN_FLASH 0	// *print("fmt is stored in flash")
 #endif
 
-#if ULWIPDEBUG
-//#define LWIP_DBG_TYPES_ON	(LWIP_DBG_ON|LWIP_DBG_TRACE|LWIP_DBG_STATE|LWIP_DBG_FRESH|LWIP_DBG_HALT)
-#define LWIP_DBG_TYPES_ON	(LWIP_DBG_ON|LWIP_DBG_TRACE|LWIP_DBG_STATE|LWIP_DBG_FRESH)
-//#define LWIP_DBG_TYPES_ON	(LWIP_DBG_ON)
-#endif
-
 /////////////////////////////////////////////////////////////////////////////
 #if ARDUINO
 #include <sys/pgmspace.h> // PSTR_ATTR

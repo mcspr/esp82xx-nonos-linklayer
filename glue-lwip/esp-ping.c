@@ -57,6 +57,11 @@
 #include "osapi.h"
 #include "user_interface.h" // system_get_time()
 
+#if ULWIPDEBUG
+#undef PING_DEBUG
+#define PING_DEBUG LWIP_DBG_ON
+#endif
+
 #include "lwip/apps-esp/ping.h"
 
 uint32_t system_relative_time (uint32_t); // unknown ESP function

@@ -2,7 +2,7 @@
 #ifndef LWIP_GIT_H
 #define LWIP_GIT_H
 
-#include "lwipopts.h"
+#include "lwip/opt.h"
 #include "lwip/netif.h"
 #include "user_interface.h"
 

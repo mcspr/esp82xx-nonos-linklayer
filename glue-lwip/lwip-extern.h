@@ -42,8 +42,6 @@ LWIP_ERR_T lwip_dns_lookup_local(const char *name, ip_addr_t *addr, u8_t dns_add
 u32_t SNTP_STARTUP_DELAY_NAME (void);
 u32_t SNTP_UPDATE_DELAY_NAME (void);
 
-void sntp_set_system_time (u32_t);
-
 #ifdef __cplusplus
 } // extern "C"
 #endif

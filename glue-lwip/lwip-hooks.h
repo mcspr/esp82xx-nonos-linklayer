@@ -91,6 +91,3 @@ void tcp_timewait_limit (u32_t limit)
 /** sntp app startup&update delays as weak functions. names are provided through lwipopts */
 extern u32_t SNTP_STARTUP_DELAY_NAME (void);
 extern u32_t SNTP_UPDATE_DELAY_NAME (void);
-
-/** whenever SNTP_SET_SYSTEM_TIME_US is unavailable */
-extern void sntp_set_system_time (u32_t);

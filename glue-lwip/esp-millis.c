@@ -51,8 +51,9 @@ void micros_overflow_tick(void* arg) {
     micros_at_last_overflow_tick = m;
 }
 
-uint32_t millis(void) __attribute__((weak));
-uint32_t millis(void) {
+unsigned long millis(void) __attribute__((weak));
+
+unsigned long millis(void) {
     static int once = 0;
     if (!once) {
         os_timer_setfn(&micros_overflow_timer, (os_timer_func_t*) &micros_overflow_tick, 0);

@@ -21,8 +21,9 @@
 
 #include "ets_sys.h"
 #include "os_type.h"
-//#include "os.h"
 #include "lwip/mem.h"
+
+#include "user_interface.h"
 #include "lwip/apps-esp/espconn_tcp.h"
 
 #ifdef MEMLEAK_DEBUG

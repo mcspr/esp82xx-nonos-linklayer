@@ -33,6 +33,11 @@ author: d. gauchard
 // - sdk-2.2.1(cfd48f3)
 
 #include "glue.h"
+
+#include "ets_sys.h"
+#include "osapi.h"
+#include "user_interface.h" // ipv4_addr, wifi_...
+
 #include "uprint.h"
 
 #include "arch/cc.h"
@@ -139,8 +144,6 @@ err_glue_t esp2glue_err (err_t err)
 // display helpers
 
 #if UDEBUG
-
-#define stub_display_ip(pre,ip) display_ip4_addr(pre, (ip).addr)
 
 static void stub_display_netif_flags (int flags)
 {

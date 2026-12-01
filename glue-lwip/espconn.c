@@ -20,10 +20,11 @@
 //#include "os.h"
 #include "lwip/mem.h"
 
+#include "user_interface.h"
+
 #include "lwip/apps-esp/espconn_tcp.h"
 #include "lwip/apps-esp/espconn_udp.h"
 #include "lwip/apps-esp/espconn.h"
-#include "user_interface.h"
 
 #ifdef MEMLEAK_DEBUG
 static const char mem_debug_file[] ICACHE_RODATA_ATTR = __FILE__;

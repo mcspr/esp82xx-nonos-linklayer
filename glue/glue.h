@@ -42,27 +42,11 @@ author: d. gauchard
 #error Must defined ARDUINO or OPENSDK
 #endif
 
+#include <stdint.h>
+#include <stddef.h>
+
 #include "gluedebug.h"
 #include "gluehal.h"
-
-#ifdef __cplusplus
-extern "C"
-{
-#endif
-
-#ifdef LWIP14GLUE
-#define __IPV4_ADDR_H__     // prevents inclusion of ipv4_addr.h meant for lwip2
-#define ipv4_addr ip_addr   // structures are identical, ipv4_addr is unknown with lwIP-1.4
-#include <lwip/ip_addr.h>   // formerly official struct ip_info, disappeared in lwIP-v2
-#endif
-
-#include "ets_sys.h"
-#include "osapi.h"
-#include "user_interface.h"
-
-#ifdef __cplusplus
-}
-#endif
 
 typedef enum {
 	GLUE_ERR_OK = 0,
@@ -95,7 +79,10 @@ typedef enum {
 void esp2glue_lwip_init(void);
 void esp2glue_espconn_init(void);
 
+/* NOTE: only available in lwIP1.4. To use, make sure to include Core's ipv4_addr.h */
+struct ip_info;
 void esp2glue_dhcps_start(struct ip_info* info);
+
 err_glue_t esp2glue_dhcp_start(int netif_idx);
 void esp2glue_dhcp_stop(int netif_idx);
 

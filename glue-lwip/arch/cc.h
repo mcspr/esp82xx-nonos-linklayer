@@ -63,7 +63,6 @@ extern "C"
 
 #include "mem.h" // sdk, os_... memory funcs that map to stdlib
 
-#include "glue.h" // ip4 addr definitions
 #include "gluehal.h" // lwip_xt_... definitions
 typedef unsigned int sys_prot_t;
 
@@ -116,21 +115,6 @@ unsigned long millis(void);
 // lwip1.4 used r_rand undocumented function, ref. NONOSDK*/libwpa.a
 // see gluehal.h for the r_rand replacement
 #define LWIP_RAND lwip_xt_random
-
-#define IPSTR "%d.%d.%d.%d"
-#define IP2STR(ipaddr) ip4_addr1_16(ipaddr), \
-    ip4_addr2_16(ipaddr), \
-    ip4_addr3_16(ipaddr), \
-    ip4_addr4_16(ipaddr)
-
-#include <ipv4_addr.h>
-
-///////////////////////////////
-//// PROVIDED TO USER
-
-typedef struct ip4_addr ip4_addr_t;
-extern int ntp_servers_number;
-extern ip4_addr_t* ntp_servers;
 
 ///////////////////////////////
 //// STUBS
