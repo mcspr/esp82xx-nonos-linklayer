@@ -10,8 +10,7 @@ DNS resolution when there is a connectivity over one IP protocol
 but not over the other. This change improves the possibility of
 DNS resolution falling back to a working DNS server.
 
-Tests:
- - On LWIP configured to use 2 DNS server entries. Configure DHCP and
+Tests: - On LWIP configured to use 2 DNS server entries. Configure DHCP and
    DHCPv6 to have 0,1 or 2 DNS servers on each protcol. Ensure that
    the list of active DNS servers reflects the network configuration.
    In the case of overflow ensure that one protocol wins based on the
@@ -20,11 +19,48 @@ Tests:
    resolution continues to function as DHCP and DHCPv6 updates are
    received.
 
+Fixed func signature that triggers -Wmissing-prototypes
+Signed-off-by: Maxim Prokhorov <prokhorov.max@outlook.com>
+
 ---
+ src/apps/sntp/sntp.c  |    8 ++++++--
  src/core/ipv4/dhcp.c  |   14 ++++++++++----
  src/core/ipv6/dhcp6.c |   21 ++++++++++++---------
- 2 files changed, 22 insertions(+), 13 deletions(-)
+ 3 files changed, 28 insertions(+), 15 deletions(-)
 
+diff --git a/src/apps/sntp/sntp.c b/src/apps/sntp/sntp.c
+index d34ffd9e9..5a0205606 100644
+--- a/src/apps/sntp/sntp.c
++++ b/src/apps/sntp/sntp.c
+@@ -59,6 +59,10 @@
+ #include "lwip/pbuf.h"
+ #include "lwip/dhcp.h"
+ 
++#if LWIP_IPV6_DHCP6
++#include "lwip/dhcp6.h"
++#endif
++
+ #include <string.h>
+ #include <time.h>
+ 
+@@ -831,7 +835,7 @@ dhcp_set_ntp_servers(u8_t num, const ip4_addr_t *servers)
+ }
+ #endif /* LWIP_DHCP && SNTP_GET_SERVERS_FROM_DHCP */
+ 
+-#if LWIP_IPV6_DHCP6 && SNTP_GET_SERVERS_FROM_DHCPV6
++#if LWIP_IPV6_DHCP6 && LWIP_DHCP6_GET_NTP_SRV && SNTP_GET_SERVERS_FROM_DHCPV6
+ /**
+  * Initialize one of the NTP servers by IP address, required by DHCPV6
+  *
+@@ -839,7 +843,7 @@ dhcp_set_ntp_servers(u8_t num, const ip4_addr_t *servers)
+  * @param server array of IP address of the NTP servers to set
+  */
+ void
+-dhcp6_set_ntp_servers(u8_t num_ntp_servers, ip_addr_t* ntp_server_addrs)
++dhcp6_set_ntp_servers(u8_t num_ntp_servers, const ip_addr_t* ntp_server_addrs)
+ {
+   LWIP_DEBUGF(SNTP_DEBUG_TRACE, ("sntp: %s %u NTP server(s) via DHCPv6\n",
+                                  (sntp_set_servers_from_dhcp ? "Got" : "Rejected"),
 diff --git a/src/core/ipv4/dhcp.c b/src/core/ipv4/dhcp.c
 index 76b9f682c..9930eea0b 100644
 --- a/src/core/ipv4/dhcp.c

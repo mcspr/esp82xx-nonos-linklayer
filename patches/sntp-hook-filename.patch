@@ -7,12 +7,12 @@ Subject: LWIP_HOOK_FILENAME for sntp app
  1 file changed, 4 insertions(+)
 
 diff --git a/src/apps/sntp/sntp.c b/src/apps/sntp/sntp.c
-index d34ffd9e9..0eaf29532 100644
+index 5a0205606..3c1475881 100644
 --- a/src/apps/sntp/sntp.c
 +++ b/src/apps/sntp/sntp.c
-@@ -59,6 +59,10 @@
- #include "lwip/pbuf.h"
- #include "lwip/dhcp.h"
+@@ -63,6 +63,10 @@
+ #include "lwip/dhcp6.h"
+ #endif
  
 +#ifdef LWIP_HOOK_FILENAME
 +#include LWIP_HOOK_FILENAME
