@@ -4,7 +4,10 @@ BUILD_TARGETS := $(addprefix $(BUILD_ROOT)/,$(TARGETS))
 
 static: $(BUILD_TARGETS)
 
-BUILD_HEADERS := $(BUILD_ROOT)/lwip-git-hash.h $(BUILD_ROOT)/lwip-typedefs.h
+# dynamically generated headers
+BUILD_HEADERS := \
+	$(BUILD_ROOT)/lwip-git-hash.h \
+	$(BUILD_ROOT)/lwip-typedefs.h
 
 $(BUILD_TARGETS): $(BUILD_ROOT)/user_config.h $(BUILD_HEADERS) | $(BUILD_ROOT)
 
@@ -107,13 +110,17 @@ install: install-headers
 # always at the root
 GLUE_HEADERS += \
 	$(BUILD_HEADERS) \
-	$(ROOT)/glue-lwip/lwip-err-t.h \
-	$(ROOT)/glue-lwip/lwip-extern.h \
 	$(ROOT)/glue/glue.h \
 	$(ROOT)/glue/gluedebug.h \
 	$(ROOT)/glue/gluehal.h
 
-# hierarchy does not matter here, these replace sdk headers
+# no-op, redirect to lwip-typedefs.h from BUILD_HEADERS
+GLUE_HEADERS += $(ROOT)/glue-lwip/lwip-err-t.h
+
+# hooks/extensions that would be used by Core and/or apps
+GLUE_HEADERS += $(wildcard $(ROOT)/glue-lwip/hooks/*.h)
+
+# custom or espressif lwip1.4 app headers
 GLUE_HEADERS += $(GLUE_APP_HEADERS)
 
 .PHONY: install-glue-headers

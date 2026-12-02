@@ -28,7 +28,8 @@ lwip_hook_dhcp_amend_options(struct netif *netif, struct dhcp *dhcp, int state,
 
 void lwip_hook_dhcp_parse_option(struct netif *netif, struct dhcp *dhcp, int state,
 		struct dhcp_msg *msg, int msg_type, int option, int option_len,
-		struct pbuf *pbuf, int option_value_offset) __attribute__((weak));
+		struct pbuf *pbuf, int option_value_offset)
+	__attribute__((weak));
 
 void
 lwip_hook_dhcp_parse_option (struct netif *netif, struct dhcp *dhcp, int state,

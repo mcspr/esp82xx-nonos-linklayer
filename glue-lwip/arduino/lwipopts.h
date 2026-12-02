@@ -138,10 +138,7 @@
 
 // update delay is a function call, remove macro block comparing it w/ hard-coded limit
 #define SNTP_SUPPRESS_DELAY_CHECK 1
-
-/* notice that its not suffixed as FUNC */
-#define SNTP_UPDATE_DELAY_NAME sntp_update_delay_MS_rfc_not_less_than_15000  // nb. outdated, actual delay minimum is 60s
-#define SNTP_UPDATE_DELAY (u32_t)(SNTP_UPDATE_DELAY_NAME ())
+#define SNTP_UPDATE_DELAY (u32_t)(lwip_sntp_update_delay())
 
 #if LWIP_FEATURES
 /** espressif lwip-1.4 hardcoded 3 possible SNTP servers */
@@ -156,9 +153,7 @@
 
 /** enable support for startup delay func */
 #define SNTP_STARTUP_DELAY 1
-
-#define SNTP_STARTUP_DELAY_NAME sntp_startup_delay_MS_rfc_not_less_than_60000
-#define SNTP_STARTUP_DELAY_FUNC (u32_t)(SNTP_STARTUP_DELAY_NAME ())
+#define SNTP_STARTUP_DELAY_FUNC (u32_t)(lwip_sntp_startup_delay())
 
 /**
  * TIME_WAIT tweak

@@ -1,6 +1,7 @@
-#include "lwip-hooks.h"
+#include "hooks/esp_ethernet.h"
 
-err_t lwip_unhandled_packet(struct pbuf* pbuf, struct netif* netif) __attribute__((weak));
+err_t lwip_unhandled_packet(struct pbuf* pbuf, struct netif* netif)
+	__attribute__((weak));
 
 err_t
 lwip_unhandled_packet (struct pbuf* pbuf, struct netif* netif)
@@ -12,3 +13,6 @@ lwip_unhandled_packet (struct pbuf* pbuf, struct netif* netif)
 	(void)netif;
 	return ERR_ARG;
 }
+
+err_t lwip_hook_unknown_eth_protocol(struct pbuf* pbuf, struct netif* netif)
+	__attribute__((weak, alias("lwip_unhandled_packet")));

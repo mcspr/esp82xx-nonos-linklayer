@@ -71,8 +71,12 @@ install(FILES
     ${CMAKE_BINARY_DIR}/common/lwip-git-hash.h
     ${CMAKE_BINARY_DIR}/common/lwip-typedefs.h
     ${CMAKE_BINARY_DIR}/README.md
+    ${CMAKE_SOURCE_DIR}/glue-lwip/hooks/esp_dhcp.h
+    ${CMAKE_SOURCE_DIR}/glue-lwip/hooks/esp_dns.h
+    ${CMAKE_SOURCE_DIR}/glue-lwip/hooks/esp_ethernet.h
+    ${CMAKE_SOURCE_DIR}/glue-lwip/hooks/esp_netif.h
+    ${CMAKE_SOURCE_DIR}/glue-lwip/hooks/esp_sntp.h
     ${CMAKE_SOURCE_DIR}/glue-lwip/lwip-err-t.h
-    ${CMAKE_SOURCE_DIR}/glue-lwip/lwip-extern.h
     ${CMAKE_SOURCE_DIR}/glue-lwip/arduino/lwipopts.h
     ${CMAKE_SOURCE_DIR}/glue-lwip/lwip/apps-esp/dhcpserver.h
     ${CMAKE_SOURCE_DIR}/glue/glue.h
