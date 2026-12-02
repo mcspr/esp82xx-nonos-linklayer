@@ -80,8 +80,7 @@ void esp2glue_lwip_init(void);
 void esp2glue_espconn_init(void);
 
 /* NOTE: only available in lwIP1.4. To use, make sure to include Core's ipv4_addr.h */
-struct ip_info;
-void esp2glue_dhcps_start(struct ip_info* info);
+void esp2glue_dhcps_start(void* glue_ip_info);
 
 err_glue_t esp2glue_dhcp_start(int netif_idx);
 void esp2glue_dhcp_stop(int netif_idx);

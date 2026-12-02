@@ -471,9 +471,9 @@ err_glue_t esp2glue_ethernet_input (int netif_idx, void* received)
 	return git2glue_err(netif->input((struct pbuf*)received, netif));
 }
 
-void esp2glue_dhcps_start (struct ip_info* info)
+void esp2glue_dhcps_start (void* glue_ip_info)
 {
-	dhcps_start(info);
+	dhcps_start((struct ip_info*)glue_ip_info);
 }
 
 void esp2glue_netif_set_up (int netif_idx)

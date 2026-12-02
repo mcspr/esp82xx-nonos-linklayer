@@ -5,12 +5,16 @@
 #ifndef __DHCPS_H__
 #define __DHCPS_H__
 
-#include "glue.h" // for UDEBUG
+#include <stdint.h>
+
+#include "c_types.h" // sdk integer types
+#include "gluedebug.h" // UDEBUG
+#include "ipv4_addr.h" // ip_info, ipv4_addr
 
 #define USE_DNS
 
 typedef struct dhcps_state{
-        sint16_t state;
+        int16_t state;
 } dhcps_state;
 
 typedef struct dhcps_msg {
