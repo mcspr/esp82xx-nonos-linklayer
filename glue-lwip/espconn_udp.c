@@ -27,6 +27,7 @@
 #include "lwip/apps-esp/espconn_udp.h"
 
 #include "lwip-git.h"
+#include "glueespconn.h"
 
 #ifdef MEMLEAK_DEBUG
 static const char mem_debug_file[] ICACHE_RODATA_ATTR = __FILE__;

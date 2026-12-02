@@ -11,6 +11,7 @@
 #include "os_type.h"
 #include "lwip/apps-esp/espconn_buf.h"
 
+#include "glueespconn.h"
 
 #ifdef MEMLEAK_DEBUG
 static const char mem_debug_file[] ICACHE_RODATA_ATTR = __FILE__;
