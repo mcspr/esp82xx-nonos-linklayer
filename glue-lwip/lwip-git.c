@@ -76,7 +76,8 @@ void dhcps_start(struct ip_info *info);
 struct netif netif_git[2];
 const char netif_name[2][8] = { "station", "soft-ap" };
 
-err_t glue2git_err (err_glue_t err)
+static err_t
+glue2git_err (err_glue_t err)
 {
 	switch (err)
 	{
@@ -100,9 +101,10 @@ err_t glue2git_err (err_glue_t err)
 	
 	default: return ERR_ABRT;
 	}
-};	
+}	
 
-err_glue_t git2glue_err (err_t err)
+static err_glue_t
+git2glue_err (err_t err)
 {
 	switch (err)
 	{
@@ -126,7 +128,7 @@ err_glue_t git2glue_err (err_t err)
 
 	default: return GLUE_ERR_ABRT;
 	}
-};	
+}	
 
 #if UDEBUG
 
@@ -207,7 +209,8 @@ void esp2glue_dhcp_stop (int netif_idx)
 // a pbuf flag bit for our own use
 #define PBUF_FLAG_GLUED 0x40U   // check unicity in pbuf.h:"#define PBUF_FLAG_*"
 
-err_t new_linkoutput (struct netif* netif, struct pbuf* p)
+static err_t
+new_linkoutput (struct netif* netif, struct pbuf* p)
 {
 	#if !LWIP_NETIF_TX_SINGLE_PBUF
 	#warning ESP netif->linkoutput cannot handle pbuf chains.

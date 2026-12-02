@@ -87,7 +87,8 @@ static struct netif* netif_esp[2] = { NULL, NULL };
 ///////////////////////////////////////
 // glue converters
 
-err_t glue2esp_err (err_glue_t err)
+static err_t
+glue2esp_err (err_glue_t err)
 {
 	switch (err)
 	{
@@ -113,9 +114,10 @@ err_t glue2esp_err (err_glue_t err)
 
 	default: return ERR_ABRT;
 	}
-};
+}
 
-err_glue_t esp2glue_err (err_t err)
+static err_glue_t
+esp2glue_err (err_t err)
 {
 	switch (err)
 	{
@@ -138,7 +140,7 @@ err_glue_t esp2glue_err (err_t err)
 
 	default: return GLUE_ERR_ABRT;
 	}
-};
+}
 
 ///////////////////////////////////////
 // display helpers
