@@ -7,4 +7,6 @@
 #define LWIP_VERSION_MINOR      4
 #define LWIP_VERSION_PATCH      0
 
+void lwip_init(void);
+
 #endif

@@ -41,14 +41,25 @@ author: d. gauchard
 #include "uprint.h"
 
 #include "arch/cc.h"
+#include "lwip/init.h"
 #include "lwip/timers.h"
+#include "lwip/dhcp.h"
 #include "lwip/ip_addr.h"
 #include "lwip/netif.h"
 #include "lwip/pbuf.h"
 #include "netif/etharp.h"
 #include "lwip/mem.h"
 
+/* some prototypes which are not available through ets_sys, osapi or user_interface */
 #include "esp-missing.h"
+
+/* other prototypes for lwip2-compatible apps */
+
+/* ../glue-lwip/lwip/apps-esp/espconn.h */
+void espconn_init(void);
+
+/* unlike espconn, does not need lwip2 apis and can be safely included here */
+#include "../glue-lwip/lwip/apps-esp/dhcpserver.h"
 
 #include <stdlib.h>
 
