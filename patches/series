@@ -15,3 +15,4 @@ time-wait.patch
 dhcp6-dbg-unused.patch
 sntp-hook-filename.patch
 dns-hook-filename.patch
+dhcp-pass-DHCP_REQUEST-message-type-to-the-options-h.patch
