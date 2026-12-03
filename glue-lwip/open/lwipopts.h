@@ -42,6 +42,8 @@
 #define LWIP_DHCP                       1 // 0
 #define DHCP_DOES_ARP_CHECK             0 // (LWIP_DHCP && LWIP_ARP)
 #define LWIP_DHCP_GET_NTP_SRV           1 // 0
+#define LWIP_DHCP_DISCOVER_ADD_HOSTNAME 1 // https://github.com/esp8266/Arduino/issues/8247
+
 #define LWIP_AUTOIP                     LWIP_FEATURES // 0
 #define LWIP_DHCP_AUTOIP_COOP           LWIP_FEATURES // 0
 

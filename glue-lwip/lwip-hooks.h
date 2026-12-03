@@ -26,17 +26,11 @@
 /** externally declared hook for DHCP opts */
 #define LWIP_HOOK_DHCP_PARSE_OPTION lwip_hook_dhcp_parse_option
 
-/** internally declared hook for DHCP opts */
+/** https://github.com/esp8266/Arduino/issues/8223
+ * internally declared hook for DHCP opts */
 extern void lwip_hook_dhcp_amend_options(struct netif *netif, struct dhcp *dhcp, int state, struct dhcp_msg *msg,
 										 int msg_type, u16_t *option_len_ptr);
-#define LWIP_HOOK_DHCP_APPEND_OPTIONS(netif, dhcp, state, msg, msg_type, option_len_ptr) \
-{ \
-	/* https://github.com/esp8266/Arduino/issues/8223 */ \
-	lwip_hook_dhcp_amend_options(netif, dhcp, state, msg, msg_type, option_len_ptr); \
-	/* https://github.com/esp8266/Arduino/issues/8247 */ \
-	if ((msg_type) == DHCP_DISCOVER) \
-		*(option_len_ptr) = dhcp_option_hostname(*(option_len_ptr), (msg)->options, netif); \
-}
+#define LWIP_HOOK_DHCP_APPEND_OPTIONS lwip_hook_dhcp_amend_options
 
 #include "hooks/esp_dns.h"
 #define DNS_LOOKUP_LOCAL_EXTERN lwip_dns_lookup_local
